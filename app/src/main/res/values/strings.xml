@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">MH^LEGACY GUILD</string>
+    <string name="guild_tagline">FREE FIRE TOURNAMENT ARENA</string>
+    <string name="whatsapp_primary">+91 8830575957</string>
+    <string name="whatsapp_secondary">+91 9168727213</string>
+    <string name="entry_mode_label">FREE ENTRY</string>
+    <string name="kill_points_label">+25 PTS / Kill</string>
+    <string name="privacy_notice">Player UIDs are masked in public views. All tournaments are free to join with points and guild badges synced via Firebase Firestore.</string>
+</resources>

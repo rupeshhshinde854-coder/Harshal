@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized guild administrator document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "role": { "type": "string", "enum": ["ADMIN"], "description": "Administrator role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player profile for an authenticated Google user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Player display name." },
+        "freeFireIgn": { "type": "string", "description": "Saved Free Fire IGN." },
+        "freeFireUid": { "type": "string", "description": "Saved Free Fire numeric UID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["userId", "displayName", "createdAt"]
+    },
+    "ReadAlertMarker": {
+      "title": "ReadAlertMarker",
+      "description": "Per-user marker tracking that a room alert was read.",
+      "type": "object",
+      "properties": {
+        "alertId": { "type": "string", "description": "ID of the read room alert." },
+        "readAt": { "type": "string", "format": "date-time", "description": "Server timestamp when marked read." }
+      },
+      "required": ["alertId", "readAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Free Fire Solo or Duo tournament with points and badges.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO"] },
+        "mapName": { "type": "string" },
+        "scheduleLabel": { "type": "string" },
+        "entryLabel": { "type": "string" },
+        "killPoints": { "type": "integer" },
+        "firstPrizePoints": { "type": "integer" },
+        "secondPrizePoints": { "type": "integer" },
+        "thirdPrizePoints": { "type": "integer" },
+        "winnerBadge": { "type": "string" },
+        "maxSlots": { "type": "integer" },
+        "approvedCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["LIVE", "UPCOMING", "COMPLETED"] },
+        "roomPublished": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "mode", "mapName", "scheduleLabel", "killPoints",
+        "firstPrizePoints", "secondPrizePoints", "thirdPrizePoints",
+        "winnerBadge", "maxSlots", "approvedCount", "status",
+        "roomPublished", "sortOrder", "visibility", "createdBy",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "RoomCredentials": {
+      "title": "RoomCredentials",
+      "description": "Private custom room ID and password accessible only to admins and approved players.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "published": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "roomId", "roomPassword", "published", "updatedBy", "updatedAt"]
+    },
+    "PublicRosterEntry": {
+      "title": "PublicRosterEntry",
+      "description": "Privacy-masked approved player entry for tournament lobby display.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "playerIgn": { "type": "string" },
+        "maskedUid": { "type": "string" },
+        "partnerIgn": { "type": "string" },
+        "partnerMaskedUid": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "playerIgn", "maskedUid", "mode", "visibility", "createdAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Player tournament registration with Free Fire UID and approval status.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO"] },
+        "userId": { "type": "string" },
+        "playerIgn": { "type": "string" },
+        "playerUid": { "type": "string" },
+        "maskedUid": { "type": "string" },
+        "partnerIgn": { "type": "string" },
+        "partnerUid": { "type": "string" },
+        "partnerMaskedUid": { "type": "string" },
+        "squadNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId", "tournamentTitle", "mode", "userId",
+        "playerIgn", "playerUid", "maskedUid", "status",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "RoomAlert": {
+      "title": "RoomAlert",
+      "description": "Real-time Room ID and Password alert dispatched by admins to registered players.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "audience": { "type": "string", "enum": ["APPROVED_ONLY", "ALL_REGISTERED"] },
+        "recipientUids": { "type": "array", "description": "Authorized Firebase Auth UIDs receiving this alert." },
+        "recipientCount": { "type": "integer" },
+        "recipientSummary": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId", "tournamentTitle", "mode", "title", "message",
+        "roomId", "roomPassword", "audience", "recipientUids",
+        "recipientCount", "recipientSummary", "createdBy", "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Player points and badges ranking record.",
+      "type": "object",
+      "properties": {
+        "playerIgn": { "type": "string" },
+        "maskedUid": { "type": "string" },
+        "preferredMode": { "type": "string", "enum": ["SOLO", "DUO"] },
+        "badge": { "type": "string" },
+        "matchesPlayed": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "verifiedKills": { "type": "integer" },
+        "prizePoints": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "playerIgn", "maskedUid", "preferredMode", "badge",
+        "matchesPlayed", "wins", "verifiedKills", "prizePoints",
+        "totalPoints", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "MatchHistory": {
+      "title": "MatchHistory",
+      "description": "Completed tournament summary with winner badge and points awarded.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO"] },
+        "mapName": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "winnerIgn": { "type": "string" },
+        "winnerMaskedUid": { "type": "string" },
+        "winnerPoints": { "type": "integer" },
+        "winnerBadge": { "type": "string" },
+        "topFraggerIgn": { "type": "string" },
+        "topFraggerKills": { "type": "integer" },
+        "runnerUpIgn": { "type": "string" },
+        "thirdPlaceIgn": { "type": "string" },
+        "totalPointsAwarded": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId", "tournamentTitle", "mode", "mapName", "dateLabel",
+        "winnerIgn", "winnerMaskedUid", "winnerPoints", "winnerBadge",
+        "topFraggerIgn", "topFraggerKills", "runnerUpIgn", "thirdPlaceIgn",
+        "totalPointsAwarded", "visibility", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role documents keyed by Firebase Auth UID."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile settings owned by userId."
+    },
+    "/users/{userId}/read_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/ReadAlertMarker" },
+      "description": "Read alert markers owned by userId."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Public Solo and Duo tournaments with points and badges."
+    },
+    "/tournaments/{tournamentId}/private/{credDocId}": {
+      "schema": { "$ref": "#/entities/RoomCredentials" },
+      "description": "Room ID and Password readable only by admins or approved registrants."
+    },
+    "/tournaments/{tournamentId}/public_roster/{entryId}": {
+      "schema": { "$ref": "#/entities/PublicRosterEntry" },
+      "description": "Privacy-masked approved player roster for a tournament."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Player registrations keyed by tournamentId_userId."
+    },
+    "/room_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/RoomAlert" },
+      "description": "Admin-dispatched Room ID & Password alerts scoped via recipientUids."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public guild leaderboard ranked by totalPoints."
+    },
+    "/match_history/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchHistory" },
+      "description": "Completed match history records."
+    }
+  }
+}

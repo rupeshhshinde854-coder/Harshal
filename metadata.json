@@ -1,0 +1,6 @@
+{
+  "name": "MH^LEGACY GUILD",
+  "description": "Esports tournament management app for MH^LEGACY GUILD with Solo and Duo Free Fire tournaments, registration, room credentials, leaderboard, match history, and local admin tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
